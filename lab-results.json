@@ -1,0 +1,90 @@
+{
+  "environment": "Isolated temporary-directory lab; synthetic records only",
+  "evidence_id": "LAB-001",
+  "executed_at_utc": "2026-12-23T01:23:25.147064+00:00",
+  "limitations": [
+    "A trusted reference manifest is assumed; it is not independently authenticated.",
+    "No production system, cloud provider, real company backup, access control, retention, ransomware resilience, or recovery time objective was tested.",
+    "Passing sample tests demonstrates the lab procedure only."
+  ],
+  "passed": 5,
+  "sha256_manifest": {
+    "booking.json": "d46235418ab87d7ae13e5a64f593a8d22aebeb37eab6ee5c548dbb21f812b08c",
+    "checklist.json": "0db5722a6520835de86468dc29bc01a88c678eb76f93147b67084c9bd3a5922b",
+    "invoice.json": "25fffd752cb1c5631450e8d0dbb0a7770634f14fe1c52247f4bb51c2e939e3a7"
+  },
+  "source_file_count": 3,
+  "tests": [
+    {
+      "description": "Clean backup passes pre-restore integrity check",
+      "details": {
+        "accepted": true,
+        "matched": 3,
+        "mismatched": [],
+        "missing": [],
+        "unexpected": []
+      },
+      "id": "T-01",
+      "passed": true
+    },
+    {
+      "description": "Altered backup is rejected before restore",
+      "details": {
+        "accepted": false,
+        "matched": 2,
+        "mismatched": [
+          "booking.json"
+        ],
+        "missing": [],
+        "unexpected": []
+      },
+      "id": "T-02",
+      "passed": true
+    },
+    {
+      "description": "Backup with missing file is rejected",
+      "details": {
+        "accepted": false,
+        "matched": 2,
+        "mismatched": [],
+        "missing": [
+          "invoice.json"
+        ],
+        "unexpected": []
+      },
+      "id": "T-03",
+      "passed": true
+    },
+    {
+      "description": "Backup with an unexpected file is rejected",
+      "details": {
+        "accepted": false,
+        "matched": 3,
+        "mismatched": [],
+        "missing": [],
+        "unexpected": [
+          "unexpected.json"
+        ]
+      },
+      "id": "T-04",
+      "passed": true
+    },
+    {
+      "description": "Restore verified against manifest and sample JSON content",
+      "details": {
+        "post_restore": {
+          "accepted": true,
+          "matched": 3,
+          "mismatched": [],
+          "missing": [],
+          "unexpected": []
+        },
+        "pre_restore_accepted": true,
+        "synthetic_records_usable": true
+      },
+      "id": "T-05",
+      "passed": true
+    }
+  ],
+  "total": 5
+}
